@@ -1,0 +1,28 @@
+{
+  "author": "JTeamsNotify",
+  "id": "local.jteamsnotify.activity",
+  "name": "Teams Activity",
+  "description": "Shows recent Microsoft Teams notification banners with text filters and tap-to-dismiss.",
+  "version": "0.3.10",
+  "interactive": true,
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.47",
+  "min_framework_version": "1.0.0",
+  "permissions": [
+    {
+      "type": "url",
+      "domain": "127.0.0.1",
+      "port": 38473
+    }
+  ],
+  "os": [
+    {
+      "platform": "windows"
+    }
+  ],
+  "supported_devices": [
+    {
+      "type": "dashboard_lcd"
+    }
+  ]
+}

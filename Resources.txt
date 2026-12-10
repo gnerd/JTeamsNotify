@@ -1,0 +1,20 @@
+For a full technical reference (manifest format, APIs, control types, etc.), use the official docs here:
+Widget framework docs: https://docs.elgato.com/icue/widgets
+
+Corsair also provides a WidgetBuilder Kit that:
+Installs a CLI tool to scaffold and package widgets into .icuewidget files
+Includes an “AI Skill” you can load into a coding assistant to help generate widget code
+To get started quickly:
+
+Install prerequisites
+
+Make sure you’re on iCUE 5.44 or later with Xeneon Edge connected.
+Download the WidgetBuilder CLI from the downloads page (select iCUE in the dropdown):
+https://www.corsair.com/us/en/s/downloads#more-downloads
+Follow the step‑by‑step “How to Create a Custom Widget for the XENEON EDGE” guide
+
+This article walks through the whole process (folder structure, packaging, importing into iCUE):
+How to Create a Custom Widget for the XENEON EDGE
+Import your finished widget into iCUE
+
+In iCUE, on the Xeneon Edge Widgets page, click “+” → Import and select your .icuewidget file, or just double‑click the file in your OS
