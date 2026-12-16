@@ -125,6 +125,12 @@ Filters are managed by iCUE as widget settings; they do
 not change Teams settings or remove records from the companion API. **Clear all**
 still clears all companion records, including hidden ones.
 
+Starting with widget 0.3.11, open **iCUE setup > Font** to choose **Font family**
+(Segoe UI, Arial, Tahoma, or Consolas) and **Font size** (12–20 px for
+notification text). The title, count, status, and empty-state text scale with
+the notification text. Changes apply immediately; the defaults are Segoe UI
+and 16 px.
+
 This is a recent-activity list, not an authoritative unread list; accessibility
 events do not report when Teams marks a message as read. Tapping dismiss removes
 only the local widget record and does not change Teams state.

@@ -35,9 +35,10 @@ function createWidget(filter, options = {}) {
     return nextTimer;
   };
   const context = vm.createContext({
-    console: { error() {} },
+    console: { error() {}, warn() {} },
     location: { origin: options.origin || "null" },
     document: {
+      documentElement: getElement(":root"),
       getElementById: getElement,
       querySelector: getElement,
       createElement: element,
@@ -69,6 +70,9 @@ function createWidget(filter, options = {}) {
     },
     hiddenNotificationText: filter,
     widgetPairingKey: Object.hasOwn(options, "key") ? options.key : pairingKey,
+    widgetFontFamily: options.fontFamily,
+    widgetFontSize: options.fontSize,
+    iCUE_initialized: options.initialized,
   });
   vm.runInContext(script, context);
   return {
@@ -135,6 +139,52 @@ test("no injected iCUE filter preserves unfiltered behavior; a new instance read
   const configured = createWidget("all the vibes community");
   await configured.send(items);
   assert.equal(configured.elements.get("count").textContent, "4");
+});
+
+test("font settings preserve the default typography and read saved values when iCUE initializes", () => {
+  const defaultWidget = createWidget("");
+  assert.equal(defaultWidget.elements.get(":root").style.fontFamily, '"Segoe UI", sans-serif');
+  assert.equal(defaultWidget.elements.get(":root").style.fontSize, "16px");
+
+  const widget = createWidget("", { initialized: false, fontFamily: "Consolas", fontSize: 20 });
+  const style = widget.elements.get(":root").style;
+  assert.equal(style.fontSize, undefined);
+  widget.context.icueEvents.onICUEInitialized();
+  assert.equal(style.fontFamily, "Consolas, monospace");
+  assert.equal(style.fontSize, "20px");
+});
+
+test("live font changes keep the current page and connection", async () => {
+  const widget = createWidget("");
+  await widget.send(items);
+  widget.elements.get("next-page").listeners.click();
+  const page = widget.labels();
+
+  widget.context.widgetFontFamily = "Tahoma";
+  widget.context.widgetFontSize = 12;
+  widget.context.icueEvents.onDataUpdated();
+
+  const style = widget.elements.get(":root").style;
+  assert.equal(style.fontFamily, "Tahoma, sans-serif");
+  assert.equal(style.fontSize, "12px");
+  assert.deepEqual(widget.labels(), page);
+  assert.equal(widget.requests.length, 1);
+  assert.equal(widget.streams[0].signal.aborted, false);
+});
+
+test("an invalid font setting resets only that setting to its default", () => {
+  const widget = createWidget("", { fontFamily: "Arial", fontSize: 18 });
+  const style = widget.elements.get(":root").style;
+  widget.context.widgetFontFamily = "Unknown font";
+  widget.context.icueEvents.onDataUpdated();
+  assert.equal(style.fontFamily, '"Segoe UI", sans-serif');
+  assert.equal(style.fontSize, "18px");
+
+  widget.context.widgetFontFamily = "Arial";
+  widget.context.widgetFontSize = 21;
+  widget.context.icueEvents.onDataUpdated();
+  assert.equal(style.fontFamily, "Arial, sans-serif");
+  assert.equal(style.fontSize, "16px");
 });
 
 test("missing or malformed pairing key never sends a request", () => {
