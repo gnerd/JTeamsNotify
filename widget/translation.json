@@ -5,7 +5,10 @@
       "Connection": "Connection",
       "Pairing key": "Pairing key",
       "Text filters": "Text filters",
-      "Hide text (separate phrases with semicolons)": "Hide text (separate phrases with semicolons)"
+      "Hide text (separate phrases with semicolons)": "Hide text (separate phrases with semicolons)",
+      "Font": "Font",
+      "Font family": "Font family",
+      "Font size": "Font size"
     }
   }
 }

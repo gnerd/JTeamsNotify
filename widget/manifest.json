@@ -3,7 +3,7 @@
   "id": "local.jteamsnotify.activity",
   "name": "Teams Activity",
   "description": "Shows recent Microsoft Teams notification banners with text filters and tap-to-dismiss.",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "interactive": true,
   "preview_icon": "resources/icon.svg",
   "min_app_version": "5.47",
